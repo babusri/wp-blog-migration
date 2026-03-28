@@ -1,0 +1,6 @@
+.env
+.env.local
+.env.hetzner
+README-do-not-commit.md
+exports/
+state/
