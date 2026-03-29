@@ -1,6 +1,7 @@
 .env
 .env.local
 .env.hetzner
+.codex
 README-do-not-commit.md
 exports/
 state/

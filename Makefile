@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: up down logs reset bootstrap export-do restore-local wp
+.PHONY: up down logs reset bootstrap export-do restore-local deploy-hetzner-sync wp
 
 up:
 	docker compose up -d
@@ -23,9 +23,11 @@ export-do:
 restore-local:
 	./scripts/restore-local.sh
 
+deploy-hetzner-sync:
+	./scripts/deploy-hetzner-sync.sh $(TARGET)
+
 wp:
 	docker compose run --rm --profile tools wpcli $(filter-out $@,$(MAKECMDGOALS))
 
 %:
 	@:
-
